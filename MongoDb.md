@@ -82,6 +82,15 @@ admin    0.000GB
 local    0.000GB
 mytest   0.000GB
 mytest2  0.000GB
+> use mytest
+switched to db mytest
+> show collections
+documents
+user
+> use mytest2
+switched to db mytest2
+> show collections
+person
 ```
 
 ## Test Node Mongodb Driver 
