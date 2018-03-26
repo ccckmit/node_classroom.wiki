@@ -59,6 +59,31 @@ documents
 user
 ```
 
+開另一個資料庫
+
+```
+PS D:\montana> mongo mytest2
+MongoDB shell version v3.4.10
+connecting to: mongodb://127.0.0.1:27017/mytest2
+MongoDB server version: 3.4.10
+Server has startup warnings:
+2018-03-25T19:26:43.368-0700 I CONTROL  [initandlisten]
+2018-03-25T19:26:43.369-0700 I CONTROL  [initandlisten] ** WARNING: Access control is not enabled for the database.
+2018-03-25T19:26:43.370-0700 I CONTROL  [initandlisten] **          Read and write access to data and configuration is unrestricted.
+2018-03-25T19:26:43.370-0700 I CONTROL  [initandlisten]
+> show dbs
+admin   0.000GB
+local   0.000GB
+mytest  0.000GB
+> db.person.insert({ name: 'garfield', email: 'garfield@gmail.com'})
+WriteResult({ "nInserted" : 1 })
+> show dbs
+admin    0.000GB
+local    0.000GB
+mytest   0.000GB
+mytest2  0.000GB
+```
+
 ## Test Node Mongodb Driver 
 
 ```
