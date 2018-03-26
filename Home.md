@@ -1,3 +1,14 @@
+## MongoDB Server
+
+```
+PS D:\montana\mymongo> mongod --dbpath db
+2018-03-25T19:26:42.341-0700 I CONTROL  [initandlisten] MongoDB starting : pid=10004 port=27017 dbpath=db 64-bit host=DESKTOP-96FRN6B
+2018-03-25T19:26:42.341-0700 I CONTROL  [initandlisten] targetMinOS: Windows 7/Windows Server 2008 R2
+2018-03-25T19:26:42.343-0700 I CONTROL  
+```
+
+## Mongo Client
+
 ```
 PS D:\montana> mongo mytest
 MongoDB shell version v3.4.10
@@ -47,6 +58,8 @@ user
 documents
 user
 ```
+
+## Test Node Mongodb Driver 
 
 ```
 
