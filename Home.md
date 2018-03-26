@@ -1,4 +1,54 @@
 ```
+PS D:\montana> mongo mytest
+MongoDB shell version v3.4.10
+connecting to: mongodb://127.0.0.1:27017/mytest
+MongoDB server version: 3.4.10
+Server has startup warnings:
+2018-03-25T19:26:43.368-0700 I CONTROL  [initandlisten]
+2018-03-25T19:26:43.369-0700 I CONTROL  [initandlisten] ** WARNING: Access control is not enabled for the database.
+2018-03-25T19:26:43.370-0700 I CONTROL  [initandlisten] **          Read and write access to data and configuration is unrestricted.
+2018-03-25T19:26:43.370-0700 I CONTROL  [initandlisten]
+> show dbs
+admin  0.000GB
+local  0.000GB
+> db.user.find({})
+> db.user.insert({name: 'ccc', password: '123'})
+WriteResult({ "nInserted" : 1 })
+> db.user.find({})
+{ "_id" : ObjectId("5ab85c2142ba8b2f859a05ca"), "name" : "ccc", "password" : "123" }
+> db.user.insert({name: 'snoopy', password: '321'})
+WriteResult({ "nInserted" : 1 })
+> db.user.find({})
+{ "_id" : ObjectId("5ab85c2142ba8b2f859a05ca"), "name" : "ccc", "password" : "123" }
+{ "_id" : ObjectId("5ab85d9442ba8b2f859a05cb"), "name" : "snoopy", "password" : "321" }
+> db.user.find({name:'snoopy'})
+{ "_id" : ObjectId("5ab85d9442ba8b2f859a05cb"), "name" : "snoopy", "password" : "321" }
+> db.user.createIndex({name: 1})
+{
+        "createdCollectionAutomatically" : false,
+        "numIndexesBefore" : 1,
+        "numIndexesAfter" : 2,
+        "ok" : 1
+}
+> db.documents.find()
+{ "_id" : ObjectId("5ab860fd930c9119647060a7"), "a" : 1 }
+{ "_id" : ObjectId("5ab860fd930c9119647060a8"), "a" : 2 }
+{ "_id" : ObjectId("5ab860fd930c9119647060a9"), "a" : 3 }
+> show collection
+2018-03-26T10:57:06.825+0800 E QUERY    [thread1] Error: don't know how to show [collection] :2018-03-26T10:57:06.825+0800 E QUERY    [thread1] Error: don't know how to
+show [collection] :
+shellHelper.show@src/mongo/shell/utils.js:918:11
+shellHelper@src/mongo/shell/utils.js:671:15
+@(shellhelp2):1:1
+> show collections
+documents
+user
+> show collections
+documents
+user
+```
+
+```
 
 Id CommandLine
   -- -----------
