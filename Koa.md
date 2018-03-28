@@ -33,6 +33,12 @@ app.use(showCtx)
 app.use(hello)
 
 app.run()
+```
 
+執行結果
 
+```
+$ node myKoa
+{"port":3000,"name":"myapp"}
+hello!
 ```
